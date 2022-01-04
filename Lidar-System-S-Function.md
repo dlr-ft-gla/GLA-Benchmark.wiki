@@ -110,7 +110,7 @@ In the initialization phase of the s-function, it is verified that all parameter
 
 The lead and lag time parameters define the spatial size of the estimation window as shown below.
 
-<img src="images/t_lead_and_t_lag.png" width="600">
+<img src="images/t_lead_and_t_lag.png" width="500">
 
 The following rules have to be followed when choosing values for <img src="https://render.githubusercontent.com/render/math?math=\tau_{lead}"> and <img src="https://render.githubusercontent.com/render/math?math=\tau_{lag}">:
 
@@ -128,7 +128,7 @@ The wind field type is defined as a string and must be one of the following opti
 | |String|
 |---|---|
 |1|'OneMinusCosineGusts'|
-|2|'ExternalWindFIeld'|
+|2|'ExternalWindField'|
 |3|'ExternalWindFieldWithEquidistantGrid'|
 
 _One-minus-cosine gusts_
