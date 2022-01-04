@@ -28,7 +28,7 @@ This port specifies the line of sight (LOS) direction w.r.t. the aircraft body s
 
 Each pair of values can represent the line of sight direction of the lidar, but only one is active at a time. The scanner mode (given in input port #3) defines which pair is used to define the line of sight direction.
 
-_Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta"> and <img src="https://render.githubusercontent.com/render/math?math=Delta \Psi">_ **(Default mode)**
+_Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ **(Default mode)**
 
 In this case, the line of sight is given by a deviation in elevation _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta">_ and heading _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ w.r.t. the sensor frame <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^T_{LIDAR}"> specified in inport #2. Both angles are given in radians. 
 
