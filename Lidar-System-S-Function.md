@@ -32,20 +32,19 @@ _Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?mat
 
 In this case, the line of sight is given by a deviation in elevation _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta">_ and heading _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ w.r.t. the sensor frame <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^T_{LIDAR}"> specified in inport #2. Both angles are given in radians. 
 
-![](images/LOS_Mode0.png)
+<img src="images/LOS_Mode0.png" width="350">
 
 _Scanner mode 1: <img src="https://render.githubusercontent.com/render/math?math=\eta"> and <img src="https://render.githubusercontent.com/render/math?math=\xi">_
 
 In this mode, the line of sight of the lidar is defined in polar coordinates via a semi-aperture angle _<img src="https://render.githubusercontent.com/render/math?math=\eta">_ and an azimuth _<img src="https://render.githubusercontent.com/render/math?math=\xi">_. Both angles are specified in radians. Note that for <img src="https://render.githubusercontent.com/render/math?math=\eta">>0, an azimuth of zero (<img src="https://render.githubusercontent.com/render/math?math=\xi">=0) corresponds to a negative <img src="https://render.githubusercontent.com/render/math?math=z"> (i.e., upwards) direction in the sensor frame. Users are free to specify negative semi-aperture angles <img src="https://render.githubusercontent.com/render/math?math=\eta">, but this is not recommended because it causes the azimuth to flip by 180°, i.e. <img src="https://render.githubusercontent.com/render/math?math=\xi">(<img src="https://render.githubusercontent.com/render/math?math=\eta">>0)=<img src="https://render.githubusercontent.com/render/math?math=\xi">(<img src="https://render.githubusercontent.com/render/math?math=\eta"><0)+<img src="https://render.githubusercontent.com/render/math?math=\pi"> for a given coordinate.
 
-![](images/LOS_Mode1.png)
+<img src="images/LOS_Mode1.png" width="350">
 
 _Scanner mode 2: <img src="https://render.githubusercontent.com/render/math?math=\Delta y"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta z">_
 
 In this mode, the LOS direction is given via two coordinates in the cartesian frame which describe the intersection of the LOS with a plane 1 m ahead of the sensor (in the sensor plane). Both coordinates are given in meters.
 
-![](images/LOS_Mode2.png)
-<img src="images/LOS_Mode2.png" width="324">
+<img src="images/LOS_Mode2.png" width="350">
 
 ### Input port 5: wind estimation trigger
 
