@@ -10,7 +10,7 @@ NB: To remain more intuitive, the gust velocity does not follow this convention;
 
 The longitudinal flight angles are also conventional.
 
-NB: <img src="https://render.githubusercontent.com/render/math?math=\alpha> in the figure below is the inertial angle of attack. In the outputs, an additional aerodynamic angle of attack is available which takes into account dynamic effects at the nose of the aircraft, i.e. pitch rate and gust velocity.
+NB: <img src="https://render.githubusercontent.com/render/math?math=\alpha"> in the figure below is the inertial angle of attack. In the outputs, an additional aerodynamic angle of attack is available which takes into account dynamic effects at the nose of the aircraft, i.e. pitch rate and gust velocity.
 
 ![](images/Aircraft_Flight_Angles.png)
 	
