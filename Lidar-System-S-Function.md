@@ -45,6 +45,7 @@ _Scanner mode 2: <img src="https://render.githubusercontent.com/render/math?math
 In this mode, the LOS direction is given via two coordinates in the cartesian frame which describe the intersection of the LOS with a plane 1 m ahead of the sensor (in the sensor plane). Both coordinates are given in meters.
 
 ![](images/LOS_Mode2.png)
+<img src="images/LOS_Mode2.png" width="324">
 
 ### Input port 5: wind estimation trigger
 
