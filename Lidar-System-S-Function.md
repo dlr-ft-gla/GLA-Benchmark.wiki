@@ -110,7 +110,7 @@ In the initialization phase of the s-function, it is verified that all parameter
 
 The lead and lag time parameters define the spatial size of the estimation window as shown below.
 
-<img src="images/t_lead_and_t_lag.png" width="400">
+<img src="images/t_lead_and_t_lag.png" width="600">
 
 The following rules have to be followed when choosing values for <img src="https://render.githubusercontent.com/render/math?math=\tau_{lead}"> and <img src="https://render.githubusercontent.com/render/math?math=\tau_{lag}">:
 
@@ -142,7 +142,7 @@ This option enables the user to specify a set of *N* of discrete *1-cos* gusts. 
 |...|...|...|...|
 |N|<img src="https://render.githubusercontent.com/render/math?math=x_{start,N}">|<img src="https://render.githubusercontent.com/render/math?math=H_N">|<img src="https://render.githubusercontent.com/render/math?math=U_N">|
 
-<img src="images/1minuscosinegust.png" width="400">
+<img src="images/1minuscosinegust.png" width="600">
  
  _External windfields_
 
@@ -155,7 +155,7 @@ This option enables the user to define an arbitrary wind profile as a function o
 |...|...|...|...|...|...|
 |N|<img src="https://render.githubusercontent.com/render/math?math=x_N">|<img src="https://render.githubusercontent.com/render/math?math=w_N">|<img src="https://render.githubusercontent.com/render/math?math=\dot{w}_N">|<img src="https://render.githubusercontent.com/render/math?math=\ddot{w}_N">|<img src="https://render.githubusercontent.com/render/math?math=\dddot{w}_N">|
 
-<img src="images/1minuscosinegust.png" width="300">
+<img src="images/ExternalWindField.png" width="300">
 
 For _ExternalWindFieldWithEquidistantGrid_, the step distances are checked in the initialization phase of the simulation. If the number of grid points is below 10000, all steps are checked individually. If there are more than 10000 grid points, only the first and last intervals (i.e., x[2]-x[1] and x[N]-x[N-1]) are checked and compared to the average length of the grid (i.e. (x[N]-x[1])/(N-1)). If all checked interval lengths are the same within a relative error of *1e-5*, the grid is accepted, otherwise the user is prompted with an error message.
 
