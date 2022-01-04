@@ -1,5 +1,5 @@
 # Overview
-This page describes the lidar sensor simulation and wind reconstruction module. It includes the movement of the LIDAR sensor, the process of acquiring/buffering/storing measurements, and the reconstruction of the wind profile from the obtained measurements via maximum likelihood methods. As a secondary task, the code also functions as the main interface between the encompassing aircraft model and the atmospheric model by providing configurable wind outputs. It is implemented as a Simulink S-function in C++ with an extensive C++ library in the background.
+This page describes the lidar sensor simulation and wind reconstruction module. It includes the movement of the LIDAR sensor, the process of acquiring/buffering/storing measurements, and the reconstruction of the wind profile from the obtained measurements via maximum likelihood methods. As a secondary task, the code also functions as the main interface between the encompassing aircraft model and the atmospheric model by providing configurable wind outputs. It is implemented as a Simulink s-function in C++ with an extensive C++ library in the background.
 
 # Interface
 
@@ -56,7 +56,7 @@ Signal 2: dummy input to specify additional estimation parameters (currently unu
 
 ### Input port 6: atmospheric data
 
-The atmospheric data expected by the S-function consists of a 4-element double vector:
+The atmospheric data expected by the s-function consists of a 4-element double vector:
 
 Signal 1: static pressure <img src="https://render.githubusercontent.com/render/math?math=p> in Pa
 
@@ -66,11 +66,11 @@ Signal 3: density <img src="https://render.githubusercontent.com/render/math?mat
 
 Signal 4: speed of sound <img src="https://render.githubusercontent.com/render/math?math=a> in m/s
 
-All these values are checked in every time step to ensure they are strictly positive, and an error message is generated if this condition is violated. In the current version of the S-function (v1.4), only <img src="https://render.githubusercontent.com/render/math?math=T> and <img src="https://render.githubusercontent.com/render/math?math=\rho> are actually used, the others are only included to enable future changes of the lidar model without requiring an interface change.
+All these values are checked in every time step to ensure they are strictly positive, and an error message is generated if this condition is violated. In the current version of the s-function (v1.4), only <img src="https://render.githubusercontent.com/render/math?math=T> and <img src="https://render.githubusercontent.com/render/math?math=\rho> are actually used, the others are only included to enable future changes of the lidar model without requiring an interface change.
 
 ## Parameters
 
-The S-function has three parameters, all of which are structures with several fields. Grouping the required data in a small number of structures enables a clean interface and gives the user a clearer picture of each parameter. The main three parameters are:
+The s-function has three parameters, all of which are structures with several fields. Grouping the required data in a small number of structures enables a clean interface and gives the user a clearer picture of each parameter. The main three parameters are:
 
 1.  Atmosphere
 2.  LIDAR
@@ -78,7 +78,7 @@ The S-function has three parameters, all of which are structures with several fi
 
 A detailed list of the parameters and the required fields as well as their types and valid value range is specified in the table below.
 
-In the initialization phase of the S-function, it is verified that all parameters with their required (sub-)fields are defined the workspace. If any parameter is missing, the simulation is stopped and an error message is prompted to the user. In case the value range or type is violated (e.g. if an integer variable was assigned a value of 0.5), separate error messages are generated.
+In the initialization phase of the s-function, it is verified that all parameters with their required (sub-)fields are defined the workspace. If any parameter is missing, the simulation is stopped and an error message is prompted to the user. In case the value range or type is violated (e.g. if an integer variable was assigned a value of 0.5), separate error messages are generated.
 
 | Name | Unit | Description | Type | Valid range |
 |---|---|---|---|---|
@@ -116,11 +116,11 @@ The following rules have to be followed when choosing values for <img src="https
 1.  At least one of them must be larger than zero.
 2.  If one of them is negative, it must be ensured that <img src="https://render.githubusercontent.com/render/math?math=\tau_{lead} >−\tau_{lag}>.
 
-Violating rule 1 would mean that the resulting estimation window has no spatial length, and violating rule 2 would mean that the estimation window has no spatial extent (if <img src="https://render.githubusercontent.com/render/math?math=\tau_{lead} =−\tau_{lag}>.) or that its direction is flipped (i.e., <img src="https://render.githubusercontent.com/render/math?math=x> coordinates of each estimation window would be decreasing instead of increasing). If any of these rules are violated, the S-function generates an error message during initialization to avoid crashes or nonsensical outputs.
+Violating rule 1 would mean that the resulting estimation window has no spatial length, and violating rule 2 would mean that the estimation window has no spatial extent (if <img src="https://render.githubusercontent.com/render/math?math=\tau_{lead} =−\tau_{lag}>.) or that its direction is flipped (i.e., <img src="https://render.githubusercontent.com/render/math?math=x> coordinates of each estimation window would be decreasing instead of increasing). If any of these rules are violated, the s-function generates an error message during initialization to avoid crashes or nonsensical outputs.
 
 ### Wind field parameter (Atmosphere.WindConfig)
 
-The S-function accepts two different kinds of wind field parameters, namely "one-minus-cosine" gusts and external windfields. The type of the windfield is specified by the parameter field _Atmosphere.WindConfig.WindModelType_, and the windfield itself is defined by _Atmosphere.WindConfig.WindModelDef._
+The s-function accepts two different kinds of wind field parameters, namely "one-minus-cosine" gusts and external windfields. The type of the windfield is specified by the parameter field _Atmosphere.WindConfig.WindModelType_, and the windfield itself is defined by _Atmosphere.WindConfig.WindModelDef._
 
 The wind field type is defined as a string and must be one of the following options:
 
@@ -160,7 +160,7 @@ For _ExternalWindFieldWithEquidistantGrid_, the step distances are checked in th
 
 ### Wind output definition (RequiredWindOutputs)
 
-Apart from simulating the lidar/wind reconstruction, the S-function also serves as the interface between the aircraft model and the wind field via the first outport of the S-function block. Since each individual aircraft simulation might require different wind outputs of the S-function, this output was made configurable via the parameter _Atmosphere.RequiredWindOutputs_. This parameter is defined as an <img src="https://render.githubusercontent.com/render/math?math=N \times 5> matrix, where each row is an individual wind output:
+Apart from simulating the lidar/wind reconstruction, the s-function also serves as the interface between the aircraft model and the wind field via the first outport of the s-function block. Since each individual aircraft simulation might require different wind outputs of the s-function, this output was made configurable via the parameter _Atmosphere.RequiredWindOutputs_. This parameter is defined as an <img src="https://render.githubusercontent.com/render/math?math=N \times 5> matrix, where each row is an individual wind output:
 
 Columns 1-3: x/y/z coordinate in the body-fixed frame
 
@@ -174,7 +174,7 @@ Example: [10,0,0,3,1] represents the first derivative of the vertical wind (z ax
 
 ### Output port 1: wind/aircraft interface
 
-This output port acts as the interface between aircraft model and the atmospheric model included in the S-function. The structure of this output is defined by the wind output definition parameter _Atmosphere.RequiredWindOutputs_ (see above).
+This output port acts as the interface between aircraft model and the atmospheric model included in the s-function. The structure of this output is defined by the wind output definition parameter _Atmosphere.RequiredWindOutputs_ (see above).
 
 ### Output port 2: coordinates of the estimation window
 
