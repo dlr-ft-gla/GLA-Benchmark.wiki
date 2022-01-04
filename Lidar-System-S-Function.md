@@ -24,6 +24,7 @@ The scanner mode specifies in which format the line of sight direction of the li
 ### Input port 4: scanner line of sight direction
 
 This port specifies the line of sight (LOS) direction w.r.t. the aircraft body system. It must be an 6-element double array, which can be seen as three pairs of values:
+
 <img src="images/equation_inport_4.png" width="250">
 
 Each pair of values can represent the line of sight direction of the lidar, but only one is active at a time. The scanner mode (given in input port #3) defines which pair is used to define the line of sight direction.
@@ -88,7 +89,7 @@ In the initialization phase of the s-function, it is verified that all parameter
 |LIDAR.Instrument.PRF   |Hz | Pulse repetition frequency|Double|>0|
 |LIDAR.Instrument.PAP  |Wm<img src="https://render.githubusercontent.com/render/math?math=^2">|Power aperture product   |Double|>0|
 |LIDAR.Instrument.lambda_nm   |nm |Laser wavelength   |Double|>0|
-| LIDAR.Instrument.Responsitivity|A/W|Receiver responsitivity|Double|>0|
+|LIDAR.Instrument.Responsitivity|A/W|Receiver responsitivity|Double|>0|
 |LIDAR.Instrument.N_Average   |-| Number of samples for averaging  |Integer|>0|
 |LIDAR.Instrument.UseSurrogateModel |-|0: old noise model from NACOR, 1: surrogate model   | Boolean |{0,1}|
 |LIDAR.Instrument.EnableMeasurementNoise |-|Enable/disable sensor noise   |Boolean|{0,1}|
@@ -140,6 +141,7 @@ This option enables the user to specify a set of *N* of discrete *1-cos* gusts. 
 |2|<img src="https://render.githubusercontent.com/render/math?math=x_{start,2}">|<img src="https://render.githubusercontent.com/render/math?math=H_2">|<img src="https://render.githubusercontent.com/render/math?math=U_2">|
 |...|...|...|...|
 |N|<img src="https://render.githubusercontent.com/render/math?math=x_{start,N}">|<img src="https://render.githubusercontent.com/render/math?math=H_N">|<img src="https://render.githubusercontent.com/render/math?math=U_N">|
+
 
 ![](images/1minuscosinegust.png)
  
