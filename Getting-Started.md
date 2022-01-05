@@ -14,9 +14,11 @@ Three scripts are provided:
 - *ContinuousTurbulence_Comparison.m*: Simulates an encounter with continuous turbulence, and compares the open-loop response, the controlled response with perfect wind information, and the controlled response with the full hybrid simulation.
 - *WindFieldEstimation*: Simulates an encounter with a discrete gust, and plots the estimated wind field at several instances. 
 
+In the *_Comparison_* scripts, the saved/plotted outputs can be modified in the *output_names* variable. Available outputs can be found in the [Model Description List](Model-Description-List).
+
 
 # Benchmark Evaluation
 
-To run the full benchmark evaluation, find the script *Run_Benchmark_Evaluation.m* under *workbenches/Benchmark_Challenge*. Running this script will produce the results for the default controller. 
+To run the full benchmark evaluation, find the script *Run_Benchmark_Evaluation.m* under *workbenches/Benchmark_Challenge*. Running this script will produce the results for the default controller. For more details see the [Benchmark Problem](Benchmark-Problem) page.
 
 Warning: this process may take several hours.
