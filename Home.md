@@ -4,6 +4,7 @@ For information on downloading/installing the benchmark, visit [Download and Ins
 
 For some first steps, visit [Getting Started](Getting-Started)
 
+For information on software requirements and licenses, see [General Info](General-Info)
 
 For documentation on the lidar s-function, see [Lidar System S Function](Lidar-System-S-Function)
 
