@@ -87,7 +87,7 @@ In the initialization phase of the s-function, it is verified that all parameter
 |LIDAR.Geometry.R_min   |m|Distance to first measurement point|Double|>0|
 |LIDAR.Geometry.Delta_R   |m   |Spatial resolution (range gate length)|Double|>0|
 |LIDAR.Instrument.PRF   |Hz | Pulse repetition frequency|Double|>0|
-|LIDAR.Instrument.PAP  |Wm<img src="https://render.githubusercontent.com/render/math?math=^2">|Power aperture product   |Double|>0|
+|LIDAR.Instrument.PAP  |Wm²|Power aperture product   |Double|>0|
 |LIDAR.Instrument.lambda_nm   |nm |Laser wavelength   |Double|>0|
 |LIDAR.Instrument.Responsitivity|A/W|Receiver responsitivity|Double|>0|
 |LIDAR.Instrument.N_Average   |-| Number of samples for averaging  |Integer|>0|
@@ -100,11 +100,11 @@ In the initialization phase of the s-function, it is verified that all parameter
 |WindReconstruction.t_lag   |s |Lag time of estimation window|Double|See *Lead and lag times*|
 |WindReconstruction.Tikhonov.alpha|- |Tikhonov regularization for the first derivative|Double|<img src="https://render.githubusercontent.com/render/math?math=\geq"> 0|
 |WindReconstruction.Tikhonov.beta |- |Tikhonov regularization for the second derivative|Double|<img src="https://render.githubusercontent.com/render/math?math=\geq"> 0|
-|Atmosphere.WindConfig.WindModelType|String<img src="https://render.githubusercontent.com/render/math?math=^a"> |Type of the wind model. See specific section below.|String|See *Wind field parameter*|
+|Atmosphere.WindConfig.WindModelType|String|Type of the wind model. See specific section below.|String|See *Wind field parameter*|
 |Atmosphere.WindConfig.WindModelDef |- |Wind model input definition|Double array|See *Wind field parameter*|
 |Atmosphere.RequiredWindOutputs   | - |Wind output definition matrix|Double array|See *Wind field parameter*|
 
-*a: Strings are case insensitive*
+*Note: all strings are case insensitive*
 
 ### Lead and lag times (t_lead and t_lag) 
 
