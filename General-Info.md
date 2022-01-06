@@ -11,4 +11,4 @@ The s-functions are released under a [CC-BY-ND 4.0](https://creativecommons.org/
 
 The rest is released under an [MIT](https://choosealicense.com/licenses/mit/) license. 
 
-Essentially: all uses, including commercial, are allowed, provided attribution is given. The compiled binary files of the s-functions may not be modified and redistributed. 
+Essentially: all uses, including commercial, are allowed, provided attribution is given. The compiled binary files of the s-functions may not be modified.

@@ -1,7 +1,7 @@
 
 All controllers are contained in the top-level block 'Controllers' in the Simulink model.
 
-![](images/controller_block.png)
+<img src="images/controller_block.png" width="250">
 
 The individual controllers are commented or uncommented during initialization by a set of matlab functions (found under *initialization/CRM/FCS*):
  - *Load_Controller_and_ControllerConfigurations.m*: Defines names, Simulink block names, and init scripts of each individual controller, as well as the available configurations (i.e. combinations of simultaneously active controllers)

@@ -13,7 +13,8 @@ The problem evaluation process can be divided as follows:
 	- Constraint evaluation: Results are printed directly to the console.
 
 
-### Evaluated Controller Configurations
+
+## Evaluated Controller Configurations
 The list *ActiveControlConfigs* defines the set of controller configurations which are evaluated. So for example:
 
 	ActiveControlConfigs = {'Controller_Config__GLA_1';...
@@ -25,7 +26,7 @@ This list should only include configurations with active controllers; the open-l
 
 Note: If more than 1 configuration is listed, the evaluation is performed separately for each configuration, with a proportional increase in computational time and saved data.
 
-### Parameter Sweeps
+## Parameter Sweeps
 The parameter variations, including the discrete gust length, are defined in *sweepData*, e.g.:
 
 	sweepData  = {'Parameter_1',     [1 2 3 4 5 ]
@@ -33,10 +34,10 @@ The parameter variations, including the discrete gust length, are defined in *sw
 
 In this example, the script will run a simulation for every possible combination of the two parameters, resulting in 10 simulations. 
 
-### Expected Behavior
+## Expected Behavior
 For each evaluated configuration, the script will produce a plot of the wing bending moment envelopes and print the constraint information to the console. For the default controller, the plot should look as follows:
 
-![](images/WBM_Envelope_Default.png)
+<img src="images/WBM_Envelope_Default.png" width="500">
 
 And the console:
 

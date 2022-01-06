@@ -6,14 +6,14 @@ As illustrated below, the X-axis points forward, the Y-axis points to the right,
  
 NB: To remain more intuitive, the gust velocity does not follow this convention; it is positive upwards
 
-![](images/Reference_Frame.png)
+<img src="images/Reference_Frame.png" width="300">
 
 The longitudinal flight angles are also conventional.
 
 NB: <img src="https://render.githubusercontent.com/render/math?math=\alpha"> in the figure below is the inertial angle of attack. In the outputs, an additional aerodynamic angle of attack is available which takes into account dynamic effects at the nose of the aircraft, i.e. pitch rate and gust velocity.
 
-![](images/Aircraft_Flight_Angles.png)
+<img src="images/Aircraft_Flight_Angles.png" width="300">
 	
 The control surfaces' deflection angles and rates are positive downwards, as in the figure below:
-	
-![](images/Ctrl_Surf_Angles.png)
+
+<img src="images/Ctrl_surf_Angles.png" width="300">
