@@ -16,4 +16,4 @@ NB: <img src="https://render.githubusercontent.com/render/math?math=\alpha"> in 
 	
 The control surfaces' deflection angles and rates are positive downwards, as in the figure below:
 
-<img src="images/Ctrl_surf_Angles.png" width="300">
+<img src="images/Ctrl_Surf_Angles.png" width="300">
