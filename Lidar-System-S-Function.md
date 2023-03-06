@@ -12,19 +12,19 @@ This input port contains the inertial motion of the aircraft, i.e. its position 
 | Elements | Description | Unit |
 |---|---|---|
 |1-3|Geodetic position $(x,y,z)^g$|m|
-|4-6|Euler angles <img src="https://render.githubusercontent.com/render/math?math=\Phi,\Theta,\Psi>|rad|
-|7-9|Translational speed <img src="https://render.githubusercontent.com/render/math?math=(\dot x, \dot y, \dot z)^g>in geodetic coordinates|m/s|
-|10-12|Rotational rates <img src="https://render.githubusercontent.com/render/math?math=(p,q,r)_K^b>|rad/s|
-|13-15|Inertial acceleration <img src="https://render.githubusercontent.com/render/math?math=(\ddot x, \ddot y, \ddot z)^g> in geodetic coordinates|m/s^2|
-|16-18|Third order position derivative <img src="https://render.githubusercontent.com/render/math?math=(\dddot x, \dddot y, \dddot z)^g> in geodetic coordinates|m/s^3|
+|4-6|Euler angles $\Phi,\Theta,\Psi$|rad|
+|7-9|Translational speed $(\dot x, \dot y, \dot z)^g$ in geodetic coordinates|m/s|
+|10-12|Rotational rates $(p,q,r)_K^b$|rad/s|
+|13-15|Inertial acceleration $\ddot x, \ddot y, \ddot z)^g$ in geodetic coordinates|m/s^2|
+|16-18|Third order position derivative $(\dddot x, \dddot y, \dddot z)^g$ in geodetic coordinates|m/s^3|
 
 ### Input port 2: lidar position and attitude w.r.t. the aircraft
 
-This port specifies the position vector <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> of the lidar in body axes as well as the 3 Euler-Cardan angles <img src="https://render.githubusercontent.com/render/math?math=\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}">, and <img src="https://render.githubusercontent.com/render/math?math=\Psi_{lidar, wrt b}"> describing the rotation from the body frame to the lidar sensor frame:
+This port specifies the position vector $(x,y,z)^b_{lidar}"$ of the lidar in body axes as well as the 3 Euler-Cardan angles $\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}"$, and $\Psi_{lidar, wrt b}"$ describing the rotation from the body frame to the lidar sensor frame:
 
 <img src="https://render.githubusercontent.com/render/math?math=u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}">
 
-The coordinates of the lidar sensor <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> are specified in meters while all angles are given in radians.
+The coordinates of the lidar sensor $(x,y,z)^b_{lidar}"$ are specified in meters while all angles are given in radians.
 
 The quantities in this port are supposed to be constant or slowly varying. No dynamic variations are taken into account here. For instance by setting <img src="https://render.githubusercontent.com/render/math?math=\Theta_{lidar, wrt b}"> = -5*pi/180, <img src="https://render.githubusercontent.com/render/math?math=\Phi_{lidar, wrt b}"> 0 and <img src="https://render.githubusercontent.com/render/math?math=\Psi_{lidar, wrt b}">= 0, the user can specify that the sensor is mounted with a tilt angle of -5° about the aircraft's y-axis (i.e pointed slightly upwards). The scanner line of sight described in the input ports 3 and 4 is superimposed to the sensor position and attitude specified in this port.
 
