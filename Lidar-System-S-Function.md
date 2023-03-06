@@ -115,7 +115,13 @@ In the initialization phase of the S-function, it is verified that all parameter
 |Atmosphere.WindConfig.WindModelDef |- |Wind model input definition|Double array|See *Wind field parameter*|
 |Atmosphere.RequiredWindOutputs   | - |Wind output definition matrix|Double array|See *Wind field parameter*|
 
-*Note: all strings are case insensitive*
+*Note: all strings are case insensitive.*
+
+The measurement geometry is shown below.
+<img src="images/measurement_geometry.png" width="500">
+
+The distance of the farthest measurement point at each pulse, denoted by $R_{max}$, in laser line-of-sight direction is given by:
+$$R_{max} = R_{min} + (N_{bins} - 1) \times \Delta R$$
 
 ### Lead and lag times (t_lead and t_lag) 
 
