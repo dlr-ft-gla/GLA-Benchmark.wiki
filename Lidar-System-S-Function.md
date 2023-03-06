@@ -46,13 +46,13 @@ In this case, the line of sight is given by a deviation in elevation $\Delta \Th
 
 <img src="images/LOS_Mode0.png" width="300">
 
-_Scanner mode 1:_ $\eta$ _and_ $\xi$ _(default mode)_
+_Scanner mode 1: <img src="https://render.githubusercontent.com/render/math?math=\eta"> and <img src="https://render.githubusercontent.com/render/math?math=\xi">_
 
 In this mode, the line of sight of the lidar is defined in polar coordinates via a semi-aperture angle _$\eta$_ and an azimuth _$\xi$_. Both angles are specified in radians. Note that for $\eta$>0, an azimuth of zero ($\xi$=0) corresponds to a negative $z$ (i.e., upwards) direction in the sensor frame. Users are free to specify negative semi-aperture angles $\eta$, but this is not recommended because it causes the azimuth to flip by 180°, i.e. $\forall \eta \neq 0, \xi(\eta) = \xi(-\eta) + \pi$ for a given coordinate.
 
 <img src="images/LOS_Mode1.png" width="300">
 
-_Scanner mode 2: $\Delta y$ and $\Delta z$_
+_Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta y"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta z">_
 
 In this mode, the LOS direction is given via two coordinates in the cartesian frame which describe the intersection of the LOS with a plane 1 m ahead of the sensor (in the sensor plane). Both coordinates are given in meters.
 
