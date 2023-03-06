@@ -20,7 +20,7 @@ This input port contains the inertial motion of the aircraft, i.e. its position 
 
 ### Input port 2: lidar position and attitude w.r.t. the aircraft
 
-This port specifies the position vector <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> of the lidar in body axes as well as the 3 Euler-Cardan angles <img src="https://render.githubusercontent.com/render/math?math=\Phi_s, \Theta_s">, and <img src="https://render.githubusercontent.com/render/math?math=\Psi_s"> describing the rotation from the body frame to the lidar sensor frame:
+This port specifies the position vector <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> of the lidar in body axes as well as the 3 Euler-Cardan angles <img src="https://render.githubusercontent.com/render/math?math=\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}">, and <img src="https://render.githubusercontent.com/render/math?math=\Psi_{lidar, wrt b}"> describing the rotation from the body frame to the lidar sensor frame:
 
 <img src="https://render.githubusercontent.com/render/math?math=u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}">
 
