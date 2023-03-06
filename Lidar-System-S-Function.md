@@ -20,13 +20,13 @@ This input port contains the inertial motion of the aircraft, i.e. its position 
 
 ### Input port 2: lidar position and attitude w.r.t. the aircraft
 
-This port specifies the position vector $(x,y,z)^b_{lidar}$ of the lidar in body axes as well as the 3 Euler-Cardan angles $\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}"$, and $\Psi_{lidar, wrt b}"$ describing the rotation from the body frame to the lidar sensor frame:
+This port specifies the position vector $(x,y,z)^b_{lidar}$ of the lidar in body axes as well as the 3 Euler-Cardan angles $\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}$, and $\Psi_{lidar, wrt b}$ describing the rotation from the body frame to the lidar sensor frame:
 
 $$u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}$$
 
 The coordinates of the lidar sensor $(x,y,z)^b_{lidar}$ are specified in meters while all angles are given in radians.
 
-The quantities in this port are supposed to be constant or slowly varying. No dynamic variations are taken into account here. For instance by setting $\Theta_{lidar, wrt b}$ = -5*pi/180, $\Phi_{lidar, wrt b}$=0 and $\Psi_{lidar, wrt b}$= 0, the user can specify that the sensor is mounted with a tilt angle of -5° about the aircraft's y-axis (i.e pointed slightly upwards). The scanner line of sight described in the input ports 3 and 4 is superimposed to the sensor position and attitude specified in this port.
+The quantities in this port are supposed to be constant or slowly varying. No dynamic variations are taken into account here. For instance by setting $\Theta_{lidar, wrt b}$ = -5*pi/180, $\Phi_{lidar, wrt b}$=0 and $\Psi_{lidar, wrt b}$= 0, the user can specify that the sensor is mounted with a tilt angle of -5° about the aircraft's y-axis (i.e., pointed slightly upwards). The scanner line of sight described in the input ports 3 and 4 is superimposed to the sensor position and attitude specified in this port.
 
 ### Input port 3: scanner mode
 
