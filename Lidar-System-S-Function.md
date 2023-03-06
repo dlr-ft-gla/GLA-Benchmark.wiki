@@ -42,7 +42,7 @@ Each pair of values can represent the line of sight direction of the lidar, but 
 
 _Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_
 
-In this case, the line of sight is given by a deviation in elevation $\Delta \Theta$ and heading $\Delta \Psi$ w.r.t. the sensor frame $\mathcal{R}(O_l,\vec{x}_l,\vec{y}_l,\vec{z}_l)$ specified in inport #2. Both angles are given in radians. 
+In this case, the line of sight is given by a deviation in elevation $\Delta \Theta$ and heading $\Delta \Psi$ w.r.t. the sensor frame specified in inport #2. Both angles are given in radians. 
 
 <img src="images/LOS_Mode0.png" width="300">
 
@@ -52,7 +52,7 @@ In this mode, the line of sight of the lidar is defined in polar coordinates via
 
 <img src="images/LOS_Mode1.png" width="300">
 
-_Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta y"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta z">_
+_Scanner mode 2: <img src="https://render.githubusercontent.com/render/math?math=\Delta y"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta z">_
 
 In this mode, the LOS direction is given via two coordinates in the cartesian frame which describe the intersection of the LOS with a plane 1 m ahead of the sensor (in the sensor plane). Both coordinates are given in meters.
 
