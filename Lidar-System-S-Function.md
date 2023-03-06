@@ -40,13 +40,13 @@ This port specifies the line of sight (LOS) direction w.r.t. the aircraft body s
 
 Each pair of values can represent the line of sight direction of the lidar, but only one is active at a time. The scanner mode (given in input port #3) defines which pair is used to define the line of sight direction.
 
-_Scanner mode 0:_ $\Delta \Theta$ _and_ $\Delta \Psi$ **(Default mode)**
+_Scanner mode 0:_ $\Delta \Theta$ _and_ $\Delta \Psi$
 
 In this case, the line of sight is given by a deviation in elevation $\Delta \Theta$ and heading $\Delta \Psi$ w.r.t. the sensor frame $\mathcal{R}(O_l,\vec{x}_l,\vec{y}_l,\vec{z}_l)$ specified in inport #2. Both angles are given in radians. 
 
 <img src="images/LOS_Mode0.png" width="300">
 
-_Scanner mode 1: $\eta$ and $\xi$ _
+_Scanner mode 1:_ $\eta$ _and_ $\xi$ _(default mode)_
 
 In this mode, the line of sight of the lidar is defined in polar coordinates via a semi-aperture angle _$\eta$_ and an azimuth _$\xi$_. Both angles are specified in radians. Note that for $\eta$>0, an azimuth of zero ($\xi$=0) corresponds to a negative $z$ (i.e., upwards) direction in the sensor frame. Users are free to specify negative semi-aperture angles $\eta$, but this is not recommended because it causes the azimuth to flip by 180°, i.e. $\forall \eta \neq 0, \xi(\eta) = \xi(-\eta) + \pi$ for a given coordinate.
 
