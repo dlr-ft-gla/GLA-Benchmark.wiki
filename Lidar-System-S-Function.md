@@ -22,7 +22,7 @@ This input port contains the inertial motion of the aircraft, i.e. its position 
 
 This port specifies the position vector $(x,y,z)^b_{lidar}$ of the lidar in body axes as well as the 3 Euler-Cardan angles $\Phi_{lidar, wrt b}, \Theta_{lidar, wrt b}"$, and $\Psi_{lidar, wrt b}"$ describing the rotation from the body frame to the lidar sensor frame:
 
-$u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}$
+$$u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}$$
 
 The coordinates of the lidar sensor $(x,y,z)^b_{lidar}$ are specified in meters while all angles are given in radians.
 
