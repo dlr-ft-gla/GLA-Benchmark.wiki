@@ -109,8 +109,8 @@ In the initialization phase of the S-function, it is verified that all parameter
 |WindReconstruction.N_Nodes   |-|Number of nodes for wind estimation|Integer|>0|
 |WindReconstruction.t_lead   |s |Lead time of estimation window|Double|See *Lead and lag times*|
 |WindReconstruction.t_lag   |s |Lag time of estimation window|Double|See *Lead and lag times*|
-|WindReconstruction.Tikhonov.alpha|- |Tikhonov regularization for the first derivative|Double|<img $\geq$ 0|
-|WindReconstruction.Tikhonov.beta |- |Tikhonov regularization for the second derivative|Double|<img $\geq$ 0|
+|WindReconstruction.Tikhonov.alpha|- |Tikhonov regularization for the first derivative|Double|$\geq$ 0|
+|WindReconstruction.Tikhonov.beta |- |Tikhonov regularization for the second derivative|Double|$\geq$ 0|
 |Atmosphere.WindConfig.WindModelType|String|Type of the wind model. See specific section below.|String|See *Wind field parameter*|
 |Atmosphere.WindConfig.WindModelDef |- |Wind model input definition|Double array|See *Wind field parameter*|
 |Atmosphere.RequiredWindOutputs   | - |Wind output definition matrix|Double array|See *Wind field parameter*|
