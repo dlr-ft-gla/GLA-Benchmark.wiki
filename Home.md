@@ -6,7 +6,7 @@ For some first steps, visit [Getting Started](Getting-Started)
 
 For information on software requirements and licenses, see [General Info](General-Info)
 
-For documentation on the lidar s-function, see [Lidar System S Function](Lidar-System-S-Function)
+For documentation on the lidar S-function, see [Lidar System S-Function](Lidar-System-S-Function)
 
 
 This documentation wiki is a work in progress. 
