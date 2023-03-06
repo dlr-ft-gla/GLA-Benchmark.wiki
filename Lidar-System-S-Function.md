@@ -118,7 +118,9 @@ In the initialization phase of the S-function, it is verified that all parameter
 *Note: all strings are case insensitive.*
 
 The measurement geometry is shown below.
+
 <img src="images/measurement_geometry.png" width="500">
+
 
 The distance of the farthest measurement point at each pulse, denoted by $R_{max}$, in laser line-of-sight direction is given by:
 $$R_{max} = R_{min} + (N_{bins} - 1) \times \Delta R$$
