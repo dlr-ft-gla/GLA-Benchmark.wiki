@@ -7,15 +7,26 @@ This page describes the lidar sensor simulation and wind reconstruction module. 
 
 ### Input port 1: inertial motion
 
+This input port contains the inertial motion of the aircraft, i.e. its position and attitude as well as the corresponding derivatives. The individual elements of this 18-element array are given in the table below.
+
+| Elements | Description | Unit |
+|---|---|---|
+|1-3|Geodetic position  <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^g>|m|
+|4-6|Euler angles <img src="https://render.githubusercontent.com/render/math?math=\Phi,\Theta,\Psi>|rad|
+|7-9|Translational speed <img src="https://render.githubusercontent.com/render/math?math=(\dot x, \dot y, \dot z)^g>in geodetic coordinates|m/s|
+|10-12|Rotational rates <img src="https://render.githubusercontent.com/render/math?math=(p,q,r)_K^b>|rad/s|
+|13-15|Inertial acceleration <img src="https://render.githubusercontent.com/render/math?math=(\ddot x, \ddot y, \ddot z)^g> in geodetic coordinates|m/s^2|
+|16-18|Third order position derivative <img src="https://render.githubusercontent.com/render/math?math=(\dddot x, \dddot y, \dddot z)^g> in geodetic coordinates|m/s^3|
+
 ### Input port 2: lidar position and attitude w.r.t. the aircraft
 
-This port specifies the position vector <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_s"> of the lidar (index _s_ for _sensor_) in body axes as well as the 3 Euler-Cardan angles  <img src="https://render.githubusercontent.com/render/math?math=\Phi_s, \Theta_s">, and <img src="https://render.githubusercontent.com/render/math?math=\Psi_s"> describing the rotation from the body frame to the sensor frame:
+This port specifies the position vector <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> of the lidar in body axes as well as the 3 Euler-Cardan angles <img src="https://render.githubusercontent.com/render/math?math=\Phi_s, \Theta_s">, and <img src="https://render.githubusercontent.com/render/math?math=\Psi_s"> describing the rotation from the body frame to the lidar sensor frame:
 
-<img src="https://render.githubusercontent.com/render/math?math=u_2=\begin{pmatrix} x^b_s \\ y^b_s \\ z^b_s \\ \Phi_s \\ \Theta_s \\ \Psi_s \\   \end{pmatrix}">
+<img src="https://render.githubusercontent.com/render/math?math=u_2=\begin{pmatrix} x^b_{lidar} \\ y^b_{lidar} \\ z^b_{lidar} \\ \Phi_{lidar, wrt b} \\ \Theta_{lidar, wrt b} \\ \Psi_{lidar, wrt b} \\   \end{pmatrix}">
 
-The position <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_s"> is specified in meters while all angles are given in radians.
+The coordinates of the lidar sensor <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^b_{lidar}"> are specified in meters while all angles are given in radians.
 
-The quantities in this port are supposed to be constant or slowly varying. No dynamic variations are taken into account here. For instance by setting <img src="https://render.githubusercontent.com/render/math?math=\Theta_s"> = -5*pi/180, <img src="https://render.githubusercontent.com/render/math?math=\Phi_s"> = 0 and <img src="https://render.githubusercontent.com/render/math?math=\Psi_s"> = 0, the user can specify that the sensor is mounted with a tilt angle of -5° w.r.t. the aircraft's x-axis (i.e pointed slightly upwards). The scanner line of sight described in the input ports 3 and 4 is superimposed to the sensor position and attitude specified in this port.
+The quantities in this port are supposed to be constant or slowly varying. No dynamic variations are taken into account here. For instance by setting <img src="https://render.githubusercontent.com/render/math?math=\Theta_{lidar, wrt b}"> = -5*pi/180, <img src="https://render.githubusercontent.com/render/math?math=\Phi_{lidar, wrt b}"> 0 and <img src="https://render.githubusercontent.com/render/math?math=\Psi_{lidar, wrt b}">= 0, the user can specify that the sensor is mounted with a tilt angle of -5° about the aircraft's y-axis (i.e pointed slightly upwards). The scanner line of sight described in the input ports 3 and 4 is superimposed to the sensor position and attitude specified in this port.
 
 ### Input port 3: scanner mode
 
@@ -31,13 +42,13 @@ Each pair of values can represent the line of sight direction of the lidar, but 
 
 _Scanner mode 0: <img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta"> and <img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ **(Default mode)**
 
-In this case, the line of sight is given by a deviation in elevation _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta">_ and heading _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ w.r.t. the sensor frame <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^T_{LIDAR}"> specified in inport #2. Both angles are given in radians. 
+In this case, the line of sight is given by a deviation in elevation _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Theta">_ and heading _<img src="https://render.githubusercontent.com/render/math?math=\Delta \Psi">_ w.r.t. the sensor frame <img src="https://render.githubusercontent.com/render/math?math=\mathcal{R}(O_l,\vec{x}_l,\vec{y}_l,\vec{z}_l)"> specified in inport #2. Both angles are given in radians. 
 
 <img src="images/LOS_Mode0.png" width="300">
 
 _Scanner mode 1: <img src="https://render.githubusercontent.com/render/math?math=\eta"> and <img src="https://render.githubusercontent.com/render/math?math=\xi">_
 
-In this mode, the line of sight of the lidar is defined in polar coordinates via a semi-aperture angle _<img src="https://render.githubusercontent.com/render/math?math=\eta">_ and an azimuth _<img src="https://render.githubusercontent.com/render/math?math=\xi">_. Both angles are specified in radians. Note that for <img src="https://render.githubusercontent.com/render/math?math=\eta">>0, an azimuth of zero (<img src="https://render.githubusercontent.com/render/math?math=\xi">=0) corresponds to a negative <img src="https://render.githubusercontent.com/render/math?math=z"> (i.e., upwards) direction in the sensor frame. Users are free to specify negative semi-aperture angles <img src="https://render.githubusercontent.com/render/math?math=\eta">, but this is not recommended because it causes the azimuth to flip by 180°, i.e. <img src="https://render.githubusercontent.com/render/math?math=\xi">(<img src="https://render.githubusercontent.com/render/math?math=\eta">>0)=<img src="https://render.githubusercontent.com/render/math?math=\xi">(<img src="https://render.githubusercontent.com/render/math?math=\eta"><0)+<img src="https://render.githubusercontent.com/render/math?math=\pi"> for a given coordinate.
+In this mode, the line of sight of the lidar is defined in polar coordinates via a semi-aperture angle _<img src="https://render.githubusercontent.com/render/math?math=\eta">_ and an azimuth _<img src="https://render.githubusercontent.com/render/math?math=\xi">_. Both angles are specified in radians. Note that for <img src="https://render.githubusercontent.com/render/math?math=\eta">>0, an azimuth of zero (<img src="https://render.githubusercontent.com/render/math?math=\xi">=0) corresponds to a negative <img src="https://render.githubusercontent.com/render/math?math=z"> (i.e., upwards) direction in the sensor frame. Users are free to specify negative semi-aperture angles <img src="https://render.githubusercontent.com/render/math?math=\eta">, but this is not recommended because it causes the azimuth to flip by 180°, i.e. <img src="https://render.githubusercontent.com/render/math?math=\forall \eta \neq 0, \xi(\eta) = \xi(-\eta) + \pi"> for a given coordinate.
 
 <img src="images/LOS_Mode1.png" width="300">
 
