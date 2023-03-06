@@ -42,7 +42,7 @@ Each pair of values can represent the line of sight direction of the lidar, but 
 
 _Scanner mode 0: $=\Delta \Theta$ and $\Delta \Psi$_ **(Default mode)**
 
-In this case, the line of sight is given by a deviation in elevation _$\Delta \Theta$_ and heading _$\Delta \Psi$_ w.r.t. the sensor frame $\mathcal{R}(O_l,\vec{x}_l,\vec{y}_l,\vec{z}_l)$ specified in inport #2. Both angles are given in radians. 
+In this case, the line of sight is given by a deviation in elevation $\Delta \Theta$ and heading _$\Delta \Psi$_ w.r.t. the sensor frame $\mathcal{R}(O_l,\vec{x}_l,\vec{y}_l,\vec{z}_l)$ specified in inport #2. Both angles are given in radians. 
 
 <img src="images/LOS_Mode0.png" width="300">
 
