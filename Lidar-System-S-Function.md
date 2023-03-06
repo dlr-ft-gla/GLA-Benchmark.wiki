@@ -11,7 +11,7 @@ This input port contains the inertial motion of the aircraft, i.e. its position 
 
 | Elements | Description | Unit |
 |---|---|---|
-|1-3|Geodetic position  <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^g>|m|
+|1-3|Geodetic position <img src="https://render.githubusercontent.com/render/math?math=(x,y,z)^g>|m|
 |4-6|Euler angles <img src="https://render.githubusercontent.com/render/math?math=\Phi,\Theta,\Psi>|rad|
 |7-9|Translational speed <img src="https://render.githubusercontent.com/render/math?math=(\dot x, \dot y, \dot z)^g>in geodetic coordinates|m/s|
 |10-12|Rotational rates <img src="https://render.githubusercontent.com/render/math?math=(p,q,r)_K^b>|rad/s|
